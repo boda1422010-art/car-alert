@@ -14,48 +14,9 @@ button { padding: 15px 25px; font-size: 18px; background: red; color: white; bor
 <p>دوس على الزرار عشان يوصلك تنبيه على التليجرام</p>
 <button onclick="sendAlert()">ابعت تنبيه</button>
 <p id="status"></p>
-
-<script>
-const BOT_TOKEN = "<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تنبيه العربية</title>
-<style>
-body { font-family: sans-serif; text-align: center; padding: 20px; background: #f2f2f2; }
-button { padding: 15px 25px; font-size: 18px; background: red; color: white; border: none; border-radius: 10px; margin: 10px; }
-</style>
-</head>
-<body>
-<h1>🚨 تنبيه العربية</h1>
-<p>دوس على الزرار عشان يوصلك تنبيه على التليجرام</p>
-<button onclick="sendAlert()">ابعت تنبيه</button>
-<p id="status"></p>
-
 <script>
 const BOT_TOKEN = "9066128838:AAHpnesKzpIa8Sy0h9feh1MsqqA60vv1U1Q";
 const CHAT_ID = "8875969549";
-
-async function sendAlert() {
-  document.getElementById("status").innerText = "جاري الارسال...";
-  try {
-    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `chat_id=${CHAT_ID}&text=${encodeURIComponent("🚨 تنبيه من صفحة العربية!")}`
-    });
-    if (res.ok) document.getElementById("status").innerText = "اتبععت ✅";
-    else document.getElementById("status").innerText = "فيه مشكلة في التوكن";
-  } catch(e) {
-    document.getElementById("status").innerText = "فيه مشكلة في النت";
-  }
-}
-</script>
-</body>
-</html>";
-const CHAT_ID = "8875969549";
-
 async function sendAlert() {
   document.getElementById("status").innerText = "جاري الارسال...";
   try {
